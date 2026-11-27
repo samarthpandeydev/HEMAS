@@ -1,46 +1,36 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
-
-@custom-variant dark (&:is(.dark *));
-
-@font-face {
-  font-family: "Sentient";
-  src: url("/Sentient-Extralight.woff") format("woff");
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Sentient";
-  src: url("/Sentient-LightItalic.woff") format("woff");
-  font-weight: 300;
-  font-style: italic;
-  font-display: swap;
-}
-
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: #4ae3c0;
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* Creamy off-white system — soft, no hard blacks */
+  --cream: #f6f3ee;
+  --cream-soft: #faf8f5;
+  --cream-deep: #efebe4;
+  --ink: #2c2a26;
+  --ink-muted: #6b6560;
+  --ink-faint: #9a948c;
+  --line: #e5e0d8;
+  --line-strong: #d4cec4;
+
+  --background: #f6f3ee;
+  --foreground: #2c2a26;
+  --card: #faf8f5;
+  --card-foreground: #2c2a26;
+  --popover: #faf8f5;
+  --popover-foreground: #2c2a26;
+  --primary: #3d3a36;
+  --primary-foreground: #f6f3ee;
+  --secondary: #efebe4;
+  --secondary-foreground: #2c2a26;
+  --muted: #efebe4;
+  --muted-foreground: #6b6560;
+  --accent: #efebe4;
+  --accent-foreground: #2c2a26;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: #424242;
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #e5e0d8;
+  --input: #e5e0d8;
+  --ring: #c4bdb2;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -106,9 +96,9 @@
 }
 
 @theme inline {
-  /* Fonts are applied via CSS variables from app/layout.tsx (Geist Sans / Mono) */
-  --font-sans: 'Roboto', sans-serif;
-  --font-mono: 'Roboto', monospace;
+  /* Fonts - Inter is applied globally */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: "Inter", monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -153,19 +143,14 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-weight: 300;
+    font-feature-settings: "cv05", "cv08", "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.022em;
+    line-height: 1.5;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
-  font-feature-settings: 'ss01', 'ss02', 'ss03', 'ss04';
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.6;
 }
 
 #webgl {

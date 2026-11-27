@@ -1,118 +1,164 @@
-import { motion } from 'framer-motion';
-import { XCircle, CheckCircle } from 'lucide-react';
+"use client"
 
-const comparisonData = [
-  { feature: 'Memory Span', stateless: 'Session-based (Ephemeral)', stateful: 'Infinite (Persistent)' },
-  { feature: 'Context Window', stateless: 'Limited (e.g., 128k tokens)', stateful: 'Unlimited (Dynamic Retrieval)' },
-  { feature: 'Learning Mode', stateless: 'Static (Pre-trained weights)', stateful: 'Dynamic (Real-time updates)' },
-  { feature: 'Data Structure', stateless: 'Unstructured Text Chunks', stateful: 'Structured Knowledge Graph' },
-  { feature: 'Security', stateless: 'Implicit Trust (Cloud)', stateful: 'Zero-Trust (Sovereign Vault)' },
-];
+import { motion } from "framer-motion"
+import { X, Check, Brain, Database, Shield, FileText, Clock } from "lucide-react"
 
-const Corner = ({ className }: { className: string }) => (
-  <motion.div
-    className={`absolute w-5 h-5 border-white/30 ${className}`}
-    initial={{ opacity: 0, scale: 0.5 }}
-    whileInView={{ opacity: 1, scale: 1 }}
-    transition={{ duration: 0.5, delay: 0.2 }}
-    viewport={{ once: true }}
-  />
-);
+const statelessFeatures = [
+  { icon: Clock, label: "Session-based", sub: "Ephemeral memory" },
+  { icon: FileText, label: "Limited Context", sub: "128k tokens max" },
+  { icon: Brain, label: "Static Learning", sub: "Pre-trained only" },
+  { icon: Database, label: "Unstructured", sub: "Text chunks scattered" },
+  { icon: Shield, label: "Implicit Trust", sub: "Cloud dependent" },
+]
+
+const statefulFeatures = [
+  { icon: Clock, label: "Infinite Memory", sub: "Persistent storage" },
+  { icon: FileText, label: "Unlimited Context", sub: "Dynamic retrieval" },
+  { icon: Brain, label: "Dynamic Learning", sub: "Real-time evolution" },
+  { icon: Database, label: "Knowledge Graph", sub: "Structured & connected" },
+  { icon: Shield, label: "Zero-Trust", sub: "Sovereign vault" },
+]
 
 export function CoreProblemSection() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.08,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, x: -15 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: {
-        duration: 0.4,
-        ease: 'easeOut',
-      },
-    },
-  };
-
   return (
-    <section className="relative w-full bg-black py-24 md:py-32 border-t border-white/5">
-      <div className="mx-auto max-w-5xl px-4 md:px-8">
-        <div className="text-center space-y-4 mb-12 md:mb-16">
-          <p className="text-[10px] tracking-[0.28em] text-white/45 uppercase">
+    <section className="relative w-full bg-[var(--cream)] py-24 md:py-32">
+      <div className="relative mx-auto max-w-6xl px-4 md:px-8">
+        <div className="text-center space-y-5 mb-16 md:mb-20">
+          <motion.p
+            className="text-[10px] tracking-[0.28em] text-[var(--ink-faint)] uppercase"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
             The Core Problem
-          </p>
-          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-semibold tracking-tight text-white">
+          </motion.p>
+          <motion.h2
+            className="text-3xl md:text-4xl lg:text-5xl font-light tracking-tight text-[var(--ink)] max-w-3xl mx-auto"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
             The Amnesia of Modern AI
-          </h2>
-          <p className="mx-auto max-w-3xl text-sm md:text-base text-white/60">
-            Current AI architectures suffer from a catastrophic lack of continuity. HEMAS provides the stateful future, transforming amnesic processors into true digital intelligences.
-          </p>
+          </motion.h2>
+          <motion.p
+            className="mx-auto max-w-2xl text-sm md:text-base text-[var(--ink-muted)] leading-relaxed font-light"
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.2 }}
+          >
+            Current AI architectures suffer from a catastrophic lack of continuity.
+            StateLayer provides the stateful future, transforming amnesic processors
+            into true digital intelligences.
+          </motion.p>
         </div>
 
-        {/* Futuristic Comparison Grid */}
-        <div className="relative rounded-2xl border border-white/10 bg-black/30 p-1.5">
-          <Corner className="top-0 left-0 border-t border-l" />
-          <Corner className="top-0 right-0 border-t border-r" />
-          <Corner className="bottom-0 left-0 border-b border-l" />
-          <Corner className="bottom-0 right-0 border-b border-r" />
-
-          <div className="relative rounded-lg bg-black/60 backdrop-blur-sm overflow-hidden">
-            <div className="absolute inset-0 -z-10 animate-pulse bg-gradient-to-br from-indigo-900/20 via-black/10 to-cyan-900/20 opacity-20" />
-            
-            {/* Header */}
-            <motion.div 
-              className="grid grid-cols-3 text-sm font-medium text-white/90 border-b border-white/10"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              viewport={{ once: true }}
-            >
-              <div className="p-4 md:p-5 font-mono text-white/60">Feature</div>
-              <div className="p-4 md:p-5 text-white/50">Stateless AI (Current)</div>
-              <div className="p-4 md:p-5 text-white relative">
-                Stateful AI (HEMAS)
-                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/4 h-0.5 bg-cyan-400/70 blur-sm" />
+        <div className="grid md:grid-cols-2 gap-5 md:gap-6">
+          {/* Stateless — soft muted card */}
+          <motion.div
+            className="relative border border-[var(--line)] bg-[var(--cream-soft)] overflow-hidden"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="border-b border-[var(--line)] p-6 md:p-8">
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 border border-[var(--line-strong)] bg-[var(--cream-deep)] flex items-center justify-center">
+                  <X className="w-4 h-4 text-[var(--ink-muted)]" strokeWidth={2} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-light text-[var(--ink)] tracking-tight">
+                    Stateless AI
+                  </h3>
+                  <p className="text-xs text-[var(--ink-faint)] mt-0.5">
+                    Current generation limitations
+                  </p>
+                </div>
               </div>
-            </motion.div>
+            </div>
 
-            {/* Rows */}
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >
-              {comparisonData.map((item, i) => (
-                <motion.div 
-                  key={i} 
-                  className="grid grid-cols-3 items-center border-t border-white/5 group transition-all duration-300 hover:bg-white/5"
-                  variants={itemVariants}
+            <div className="p-6 md:p-8 space-y-3">
+              {statelessFeatures.map((feature, i) => (
+                <motion.div
+                  key={feature.label}
+                  className="flex items-start gap-4 p-3 transition-colors hover:bg-[var(--cream-deep)]/60"
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: i * 0.06 }}
                 >
-                  <div className="p-4 md:p-5 font-mono text-white/60 text-sm">
-                    {item.feature}
+                  <div className="w-9 h-9 border border-[var(--line)] bg-[var(--cream)] flex items-center justify-center flex-shrink-0">
+                    <feature.icon className="w-4 h-4 text-[var(--ink-faint)]" strokeWidth={1.5} />
                   </div>
-                  <div className="p-4 md:p-5 text-white/50 flex items-center gap-2 text-sm">
-                    <XCircle className="w-4 h-4 text-white/20 flex-shrink-0 transition-colors group-hover:text-red-400" />
-                    <span>{item.stateless}</span>
-                  </div>
-                  <div className="p-4 md:p-5 text-white/80 flex items-center gap-2 text-sm">
-                    <CheckCircle className="w-4 h-4 text-white/30 flex-shrink-0 transition-colors group-hover:text-cyan-300" />
-                    <span>{item.stateful}</span>
+                  <div className="pt-0.5">
+                    <p className="text-sm text-[var(--ink-muted)] font-light">{feature.label}</p>
+                    <p className="text-[11px] text-[var(--ink-faint)] mt-0.5">{feature.sub}</p>
                   </div>
                 </motion.div>
               ))}
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
+
+          {/* Stateful — same cream family, subtle emphasis via border */}
+          <motion.div
+            className="relative border border-[var(--line-strong)] bg-[var(--cream-soft)] overflow-hidden shadow-[0_1px_0_rgba(44,42,38,0.04)]"
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            <div className="border-b border-[var(--line)] p-6 md:p-8 bg-[var(--cream-deep)]/40">
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 border border-[var(--ink)]/20 bg-[var(--cream-soft)] flex items-center justify-center">
+                  <Check className="w-4 h-4 text-[var(--ink)]" strokeWidth={2} />
+                </div>
+                <div>
+                  <h3 className="text-lg font-light text-[var(--ink)] tracking-tight">
+                    Stateful AI
+                  </h3>
+                  <p className="text-xs text-[var(--ink-muted)] mt-0.5">
+                    StateLayer architecture
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 md:p-8 space-y-3">
+              {statefulFeatures.map((feature, i) => (
+                <motion.div
+                  key={feature.label}
+                  className="flex items-start gap-4 p-3 transition-colors hover:bg-[var(--cream-deep)]/50"
+                  initial={{ opacity: 0, y: 8 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.35, delay: i * 0.06 + 0.1 }}
+                >
+                  <div className="w-9 h-9 border border-[var(--line-strong)] bg-[var(--cream)] flex items-center justify-center flex-shrink-0">
+                    <feature.icon className="w-4 h-4 text-[var(--ink)]" strokeWidth={1.5} />
+                  </div>
+                  <div className="pt-0.5">
+                    <p className="text-sm text-[var(--ink)] font-light">{feature.label}</p>
+                    <p className="text-[11px] text-[var(--ink-muted)] mt-0.5">{feature.sub}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
+
+        <motion.p
+          className="text-center text-xs text-[var(--ink-faint)] mt-12 md:mt-16 tracking-wide"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+          viewport={{ once: true }}
+        >
+          The transformation from stateless to stateful intelligence
+        </motion.p>
       </div>
     </section>
-  );
+  )
 }

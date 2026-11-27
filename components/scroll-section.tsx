@@ -33,7 +33,7 @@ const sections = [
     label: "03",
     title: "Weighted Ensemble",
     description:
-      "Standard RAG fails at 67% accuracy. HEMAS combines vector similarity, BM25 keywords, and graph centrality into a single cognitive query.",
+      "Standard RAG fails at 67% accuracy. StateLayer combines vector similarity, BM25 keywords, and graph centrality into a single cognitive query.",
     stats: [
       { label: "Accuracy", value: "98.4%" },
       { label: "Latency", value: "<60ms" },

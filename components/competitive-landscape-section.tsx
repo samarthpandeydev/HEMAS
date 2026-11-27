@@ -18,7 +18,7 @@ const benchmarkData = [
     caption: 'Hybrid lexical + vector search. Better coverage, but still treats each query as a fresh lookup.',
   },
   {
-    name: 'HEMAS (Tri-Brid)',
+    name: 'StateLayer (Tri-Brid)',
     accuracy: '98.4%',
     latency: '~60 ms',
     stability: 'Consistent across long-horizon sessions',
@@ -37,7 +37,7 @@ export function CompetitiveLandscapeSection() {
             Weighted Ensemble Retrieval
           </h2>
           <p className="mx-auto max-w-3xl text-sm md:text-base text-white/60">
-            Standard RAG is fuzzy and often fails. HEMAS implements a Weighted Ensemble Retrieval (WER) algorithm, combining three distinct search modalities for unparalleled accuracy.
+            Standard RAG is fuzzy and often fails. StateLayer implements a Weighted Ensemble Retrieval (WER) algorithm, combining three distinct search modalities for unparalleled accuracy.
           </p>
         </div>
 

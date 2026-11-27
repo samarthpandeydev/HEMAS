@@ -1,32 +1,32 @@
+import type { Metadata } from "next";
+import { SiteFrame } from "@/components/site/frame";
+
+export const metadata: Metadata = {
+  title: "Privacy — Chaitanya Robotics",
+  description: "How Chaitanya Robotics handles information on this site and in SMRITI.",
+};
+
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      <div className="mx-auto max-w-3xl px-4 py-16 md:py-24">
-        <h1 className="text-4xl font-bold mb-8">Privacy Policy</h1>
-        <p className="text-sm text-white/60 mb-8">Last updated: {new Date().toLocaleDateString()}</p>
-        
-        <div className="space-y-8 text-white/80">
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">1. Information We Collect</h2>
-            <p className="mb-4">We collect information you provide directly to us, such as when you create an account, use our services, or contact us for support.</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">2. How We Use Your Information</h2>
-            <p className="mb-4">We use the information we collect to provide, maintain, and improve our services, process transactions, and communicate with you.</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">3. Data Security</h2>
-            <p className="mb-4">We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.</p>
-          </section>
-
-          <section>
-            <h2 className="text-2xl font-semibold mb-4">4. Contact Us</h2>
-            <p>If you have any questions about this Privacy Policy, please contact us at privacy@hemas.ai</p>
-          </section>
-        </div>
-      </div>
-    </div>
+    <SiteFrame narrow>
+      <main className="cr-page">
+        <article className="cr-measure cr-prose">
+          <p className="cr-kicker">Privacy</p>
+          <h1>Privacy</h1>
+          <p>
+            This site stores a note only if you send one. Waitlist and contact forms keep the fields you typed so we can reply. We do not sell those addresses, and we do not use them to train a model.
+          </p>
+          <h2>Robot memory</h2>
+          <p>
+            SMRITI stores what a customer writes: episodes, traces, profiles, and pins. That data is theirs. Retention and deletion are described in the docs and in the agreement for a deployment. We do not build a face archive, and we do not keep room audio that was not sent as a command trace.
+          </p>
+          <h2>This website</h2>
+          <p>
+            Pages may set a preference cookie if you ask us to. We do not run a third-party advertising pixel. Server logs keep IP addresses for a short abuse window and then drop them.
+          </p>
+          <p>Questions: hello@chaitanya.example</p>
+        </article>
+      </main>
+    </SiteFrame>
   );
 }

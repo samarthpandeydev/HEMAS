@@ -62,17 +62,17 @@ const visualElements = [
 
 export function AnalogySection() {
   return (
-    <section className="relative w-full bg-black py-24 md:py-32 border-t border-white/5 overflow-hidden">
+    <section className="relative w-full bg-white py-24 md:py-32 border-t border-gray-100 overflow-hidden">
       <div className="mx-auto max-w-5xl px-4 md:px-8 text-center">
         <div className="space-y-4 mb-12">
-          <p className="text-[10px] tracking-[0.28em] text-white/45 uppercase">
+          <p className="text-[10px] tracking-[0.28em] text-gray-500 uppercase">
             Living Memory Architecture
           </p>
-          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-semibold tracking-tight text-white">
+          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-normal tracking-normal text-gray-900">
             The Hippocampus for the AI Cloud
           </h2>
-          <p className="mx-auto max-w-3xl text-sm md:text-base text-white/60">
-            HEMAS treats memory as a biological process. Its Evolution Engine is always active, auto-linking concepts, consolidating knowledge, and gracefully archiving irrelevant data to keep the context window sharp.
+          <p className="mx-auto max-w-3xl text-sm md:text-base text-gray-600">
+            StateLayer treats memory as a biological process. Its Evolution Engine is always active, auto-linking concepts, consolidating knowledge, and gracefully archiving irrelevant data to keep the context window sharp.
           </p>
         </div>
       </div>

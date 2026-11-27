@@ -27,7 +27,7 @@ export default function DemoPage() {
       <div className="mx-auto max-w-3xl px-4 py-16 md:py-24 text-center">
         <h1 className="text-4xl md:text-5xl font-bold mb-6">Book a Demo</h1>
         <p className="text-lg text-white/60 mb-12">
-          See HEMAS in action. Schedule a personalized demo with our team.
+          See StateLayer in action. Schedule a personalized demo with our team.
         </p>
         
         <div 

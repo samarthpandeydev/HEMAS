@@ -5,51 +5,43 @@ const researchCards = researchArticles;
 
 export function ResearchSection() {
   return (
-    <section
-      id="research"
-      className="relative w-full bg-black py-24 md:py-32 border-t border-white/5"
-    >
-      <div className="absolute inset-x-0 -top-40 bottom-0 -z-10 bg-[radial-gradient(circle_at_top,rgba(129,140,248,0.22)_0%,transparent_55%)]" />
-
-      <div className="mx-auto max-w-5xl px-4 md:px-8">
-        <div className="text-center space-y-4 mb-12 md:mb-16">
-          <p className="text-[10px] tracking-[0.32em] text-white/45 uppercase">
-            Memory Lab
-          </p>
-          <h2 className="text-4xl md:text-5xl lg:text-[56px] font-semibold tracking-tight text-white">
+    <section className="relative w-full bg-[var(--cream)] py-32 md:py-40 border-t border-[var(--line)]">
+      <div className="container mx-auto px-4 md:px-8">
+        <div className="text-center space-y-4 mb-16 md:mb-20">
+          <h2 className="text-3xl md:text-4xl font-light tracking-normal text-[var(--ink)] leading-[1.1]">
             Frontier memory research
           </h2>
-          <p className="mx-auto max-w-2xl text-sm md:text-lg text-white/70">
+          <p className="mx-auto max-w-2xl text-base md:text-lg text-[var(--ink-muted)] font-light">
             Experiments, architectures, and safety work on what happens when AI
             systems are allowed to remember months instead of minutes.
           </p>
         </div>
 
-        <div className="grid gap-6 md:gap-7 md:grid-cols-3">
+        <div className="grid gap-6 md:gap-8 md:grid-cols-3 max-w-6xl mx-auto">
           {researchCards.map((card) => (
             <Link
               key={card.slug}
               href={`/research/${card.slug}`}
-              className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/80 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ink)]/20 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--cream)]"
             >
-              <article className="h-full flex flex-col justify-between bg-white/[0.03] p-6 border border-white/10 transition-all group-hover:border-white/20 group-hover:bg-white/[0.04] group-hover:-translate-y-1">
+              <article className="h-full flex flex-col justify-between bg-[var(--cream-soft)] p-5 md:p-6 border border-[var(--line)] transition-all group-hover:border-[var(--line-strong)] group-hover:bg-[var(--cream)] group-hover:-translate-y-0.5">
                 <div className="space-y-3.5">
-                  <p className="text-[10px] tracking-[0.32em] text-white/45 uppercase">
+                  <p className="text-xs tracking-[0.2em] text-[var(--ink-faint)] uppercase">
                     {card.tag}
                   </p>
-                  <h3 className="text-sm md:text-base font-semibold text-white leading-snug">
+                  <h3 className="text-base md:text-lg font-light text-[var(--ink)] leading-snug">
                     {card.title}
                   </h3>
-                  <p className="text-xs text-white/65 leading-snug">
+                  <p className="text-sm text-[var(--ink-muted)] leading-relaxed font-light">
                     {card.summary}
                   </p>
                 </div>
-                <div className="mt-6 flex items-center justify-between text-[11px] text-white/60">
-                  <span className="text-white/55">
+                <div className="mt-5 flex items-center justify-between text-xs text-[var(--ink-faint)]">
+                  <span>
                     {card.readingTime ?? "Case study"}
                   </span>
-                  <div className="inline-flex items-center gap-1 group-hover:text-white/90">
-                    <div className="inline-flex items-center gap-1 group-hover:text-white/90">
+                  <div className="inline-flex items-center gap-1 group-hover:text-[var(--ink)]">
+                    <div className="inline-flex items-center gap-1">
                       <span>Read case study</span>
                       <span className="transition-transform group-hover:translate-x-0.5">↗</span>
                     </div>

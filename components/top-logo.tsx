@@ -6,9 +6,9 @@ export function TopLogo() {
       <Link
         href="/"
         aria-label="Home"
-        className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white/5 border border-white/15 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.15)] hover:bg-white/10 transition-colors"
+        className="inline-flex h-9 px-4 items-center justify-center rounded-xl bg-white/5 border border-white/15 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.15)] hover:bg-white/10 transition-colors"
       >
-        <img src="/logo.png" alt="HEMAS Logo" className="h-5 w-auto" />
+        <span className="text-xl font-light tracking-tighter text-gray-900">StateLayer</span>
       </Link>
     </div>
   );

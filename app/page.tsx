@@ -1,34 +1,55 @@
-"use client";
+import Link from "next/link";
+import { SiteFrame } from "@/components/site/frame";
+import { Mosaic } from "@/components/site/mosaic";
+import { Entry } from "@/components/site/entry";
+import { Field } from "@/components/site/field";
+import { ArrowIcon } from "@/components/site/mark";
+import { posts } from "@/lib/site-content";
 
-import { Hero } from "@/components/hero";
-import { SecondSection } from "@/components/second-section";
-import { CoreProblemSection } from "@/components/core-problem-section";
-import { ScrollSection } from "@/components/scroll-section";
-import { EnterpriseHeroSection } from "@/components/enterprise-hero-section";
-import { CustomerSegmentsSection } from "@/components/customer-segments-section";
-import { DataWorkflowsSection } from "@/components/data-workflows-section";
-import { FeaturesList } from "@/components/features-list";
-import { CapabilitiesSection } from "@/components/capabilities-section";
-import { SolutionsSection } from "@/components/solutions-section";
-import { InfrastructureSection } from "@/components/infrastructure-section";
-import { SystemArchitectureSection } from "@/components/SystemArchitectureSection";
-import { ResearchSection } from "@/components/research-section";
-import { FinalCtaSection } from "@/components/final-cta-section";
-import { TechNode } from "@/components/tech-node";
-import { Leva } from "leva";
-
-export default function Home() {
+export default function HomePage() {
   return (
-    <>
-      <Hero />
-      <SecondSection />
-      <CoreProblemSection />
-      <SolutionsSection />
-      <CustomerSegmentsSection />
-      <FeaturesList />
-      <ResearchSection />
-      <FinalCtaSection />
-      <Leva hidden />
-    </>
+    <SiteFrame>
+      <main>
+        <section className="cr-hero" aria-label="Chaitanya Robotics">
+          <p className="cr-note">Every trace, real time. Nothing on this field is staged.</p>
+          <Mosaic slogan="Memory scales" />
+          <div className="cr-intro">
+            <Link href="/" className="cr-wordmark" aria-label="Chaitanya Robotics">
+              Chaitanya
+            </Link>
+            <p>
+              Chaitanya Robotics builds memory and context infrastructure for humanoid robots. A life they can return to, shared across bodies.
+            </p>
+            <p>
+              <strong>We give machines a memory that lasts.</strong>
+            </p>
+            <Link className="cr-button" href="/about">
+              <span>Learn More</span>
+              <ArrowIcon />
+            </Link>
+          </div>
+        </section>
+
+        <section className="cr-highlights" aria-label="Recent highlights">
+          <div className="cr-highlights-inner">
+          <h1>Recent Highlights</h1>
+          <Link className="cr-waitlist cr-break" href="/waitlist">
+            SMRITI is opening to the first humanoid teams. Join the <span>waitlist</span> to get in line.
+          </Link>
+          <div className="cr-blog-list cr-break">
+            {posts.slice(0, 3).map((post) => (
+              <Entry key={post.slug} post={post} />
+            ))}
+          </div>
+          <Link className="cr-button cr-see-all" href="/blog">
+            <span>See all notes</span>
+            <ArrowIcon />
+          </Link>
+
+          <Field />
+          </div>
+        </section>
+      </main>
+    </SiteFrame>
   );
 }

@@ -1,62 +1,83 @@
 "use client"
 
-import { TechNode } from "@/components/tech-node"
-import { Github, Slack, Code2, Container, Hexagon, Cloud } from "lucide-react"
+import { Github, Slack, Hexagon, Cloud, Container, Code2 } from "lucide-react"
+
+interface TechNodeProps {
+  icon: React.ReactNode
+  position: string
+  size?: "sm" | "md" | "lg" | "xl"
+  glow?: boolean
+  label?: string
+}
+
+function TechNode({ icon, position, size = "md", glow = false, label }: TechNodeProps) {
+  const sizeClasses = {
+    sm: "w-10 h-10",
+    md: "w-14 h-14",
+    lg: "w-16 h-16",
+    xl: "w-20 h-20",
+  }
+
+  return (
+    <div
+      className={`absolute ${position} ${sizeClasses[size]} bg-white/80 backdrop-blur-sm rounded-xl border border-slate-200 shadow-lg shadow-slate-200/50 flex items-center justify-center ${glow ? "ring-2 ring-sky-200/50" : ""}`}
+    >
+      {icon}
+      {label && <span className="absolute -bottom-5 text-[10px] text-slate-400 uppercase tracking-wider">{label}</span>}
+    </div>
+  )
+}
 
 export function CircuitBoard() {
   return (
-    <div className="relative w-full h-[700px] overflow-hidden">
+    <div className="relative w-full h-[700px] bg-gradient-to-b from-slate-50 to-white overflow-hidden">
+      {/* ===== SVG CIRCUIT BACKGROUND ===== */}
       <svg
         className="absolute inset-0 w-full h-full"
         viewBox="0 0 1400 700"
-        fill="none"
         preserveAspectRatio="xMidYMid slice"
       >
         <defs>
-          <linearGradient id="traceGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#2e3c7e" />
-            <stop offset="50%" stopColor="#6b7280" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="#2e3c7e" />
-          </linearGradient>
-
+          {/* Soft animated beam gradients */}
           <linearGradient id="beamGradientH" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#a5b4fc" stopOpacity="0">
-              <animate attributeName="offset" values="-0.3;1.3" dur="2.5s" repeatCount="indefinite" />
-            </stop>
-            <stop offset="10%" stopColor="#c7d2fe" stopOpacity="1">
-              <animate attributeName="offset" values="-0.2;1.4" dur="2.5s" repeatCount="indefinite" />
-            </stop>
-            <stop offset="20%" stopColor="#a5b4fc" stopOpacity="0">
-              <animate attributeName="offset" values="-0.1;1.5" dur="2.5s" repeatCount="indefinite" />
-            </stop>
-          </linearGradient>
-
-          <linearGradient id="beamGradientR" x1="100%" y1="0%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#a5b4fc" stopOpacity="0">
+            <stop offset="0%" stopColor="#94a3b8" stopOpacity="0">
               <animate attributeName="offset" values="-0.3;1.3" dur="3s" repeatCount="indefinite" />
             </stop>
-            <stop offset="10%" stopColor="#e0e7ff" stopOpacity="1">
+            <stop offset="10%" stopColor="#0ea5e9" stopOpacity="0.6">
               <animate attributeName="offset" values="-0.2;1.4" dur="3s" repeatCount="indefinite" />
             </stop>
-            <stop offset="20%" stopColor="#a5b4fc" stopOpacity="0">
+            <stop offset="20%" stopColor="#94a3b8" stopOpacity="0">
               <animate attributeName="offset" values="-0.1;1.5" dur="3s" repeatCount="indefinite" />
             </stop>
           </linearGradient>
 
-          <linearGradient id="beamGradientV" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#a5b4fc" stopOpacity="0">
-              <animate attributeName="offset" values="-0.3;1.3" dur="2s" repeatCount="indefinite" />
+          <linearGradient id="beamGradientR" x1="100%" y1="0%" x2="0%" y2="0%">
+            <stop offset="0%" stopColor="#94a3b8" stopOpacity="0">
+              <animate attributeName="offset" values="-0.3;1.3" dur="3.5s" repeatCount="indefinite" />
             </stop>
-            <stop offset="10%" stopColor="#e0e7ff" stopOpacity="1">
-              <animate attributeName="offset" values="-0.2;1.4" dur="2s" repeatCount="indefinite" />
+            <stop offset="10%" stopColor="#0ea5e9" stopOpacity="0.6">
+              <animate attributeName="offset" values="-0.2;1.4" dur="3.5s" repeatCount="indefinite" />
             </stop>
-            <stop offset="20%" stopColor="#a5b4fc" stopOpacity="0">
-              <animate attributeName="offset" values="-0.1;1.5" dur="2s" repeatCount="indefinite" />
+            <stop offset="20%" stopColor="#94a3b8" stopOpacity="0">
+              <animate attributeName="offset" values="-0.1;1.5" dur="3.5s" repeatCount="indefinite" />
             </stop>
           </linearGradient>
 
+          <linearGradient id="beamGradientV" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#94a3b8" stopOpacity="0">
+              <animate attributeName="offset" values="-0.3;1.3" dur="2.8s" repeatCount="indefinite" />
+            </stop>
+            <stop offset="10%" stopColor="#0ea5e9" stopOpacity="0.6">
+              <animate attributeName="offset" values="-0.2;1.4" dur="2.8s" repeatCount="indefinite" />
+            </stop>
+            <stop offset="20%" stopColor="#94a3b8" stopOpacity="0">
+              <animate attributeName="offset" values="-0.1;1.5" dur="2.8s" repeatCount="indefinite" />
+            </stop>
+          </linearGradient>
+
+          {/* Soft glow filters */}
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="2.5" result="coloredBlur" />
+            <feGaussianBlur stdDeviation="2" result="coloredBlur" />
             <feMerge>
               <feMergeNode in="coloredBlur" />
               <feMergeNode in="SourceGraphic" />
@@ -64,636 +85,272 @@ export function CircuitBoard() {
           </filter>
 
           <filter id="glowStrong" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="5" result="coloredBlur" />
+            <feGaussianBlur stdDeviation="4" result="coloredBlur" />
             <feMerge>
               <feMergeNode in="coloredBlur" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
 
+          <filter id="glowCyan" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+
+          {/* Soft pulse gradient */}
           <radialGradient id="pulseGradient">
-            <stop offset="0%" stopColor="#a5b4fc">
-              <animate attributeName="stop-opacity" values="1;0.2;1" dur="2.5s" repeatCount="indefinite" />
+            <stop offset="0%" stopColor="#0ea5e9">
+              <animate attributeName="stop-opacity" values="0.8;0.3;0.8" dur="3s" repeatCount="indefinite" />
             </stop>
-            <stop offset="100%" stopColor="#a5b4fc" stopOpacity="0" />
+            <stop offset="100%" stopColor="#64748b" stopOpacity="0" />
+          </radialGradient>
+
+          {/* Data packet gradient */}
+          <radialGradient id="dataPacketGrad">
+            <stop offset="0%" stopColor="#0ea5e9" />
+            <stop offset="100%" stopColor="#64748b" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Background grid pattern - light on dark */}
-        <pattern id="smallGrid" width="15" height="15" patternUnits="userSpaceOnUse">
-          <path d="M 15 0 L 0 0 0 15" fill="none" stroke="#1f2937" strokeWidth="0.5" />
+        {/* Background grid pattern - light and subtle */}
+        <pattern id="smallGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#e2e8f0" strokeWidth="0.5" opacity="0.5" />
         </pattern>
-        <pattern id="grid" width="75" height="75" patternUnits="userSpaceOnUse">
-          <rect width="75" height="75" fill="url(#smallGrid)" />
-          <path d="M 75 0 L 0 0 0 75" fill="none" stroke="#374151" strokeWidth="1" />
+        <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+          <rect width="100" height="100" fill="url(#smallGrid)" />
+          <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#cbd5e1" strokeWidth="1" opacity="0.3" />
         </pattern>
         <rect width="100%" height="100%" fill="url(#grid)" opacity="0.6" />
 
-        {/* ===== DETAILED PCB TRACES - Far Left ===== */}
+        {/* Circuit traces */}
+        <path d="M0 250 H220 L260 320 H380" stroke="#e2e8f0" strokeWidth="3" fill="none" opacity="0.7" />
+        <path d="M0 250 H220 L260 320 H380" stroke="url(#beamGradientH)" strokeWidth="3" fill="none" filter="url(#glow)" />
+        
+        <path d="M1400 250 H1180 L1140 320 H1020" stroke="#e2e8f0" strokeWidth="3" fill="none" opacity="0.7" />
+        <path d="M1400 250 H1180 L1140 320 H1020" stroke="url(#beamGradientR)" strokeWidth="3" fill="none" filter="url(#glow)" />
 
-        {/* Far left complex trace group */}
-        <path d="M0 80 H120 V180 H80" stroke="#1f2937" strokeWidth="1.5" fill="none" />
-        <path d="M0 120 H100" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M0 160 H90" stroke="#1f2937" strokeWidth="1" fill="none" />
-        <path d="M40 0 V60 H120 V120" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M80 0 V90 H120" stroke="#1f2937" strokeWidth="1" fill="none" />
+        <path d="M140 0 V220 L160 240 V300" stroke="#e2e8f0" strokeWidth="3" fill="none" opacity="0.7" />
+        <path d="M140 0 V220 L160 240 V300" stroke="url(#beamGradientV)" strokeWidth="3" fill="none" filter="url(#glow)" />
 
-        {/* Main left traces with animation */}
-        <path d="M0 250 H220 L260 320 H380" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M0 250 H220 L260 320 H380"
-          stroke="url(#beamGradientH)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
+        <path d="M1260 0 V220 L1240 240 V300" stroke="#e2e8f0" strokeWidth="3" fill="none" opacity="0.7" />
+        <path d="M1260 0 V220 L1240 240 V300" stroke="url(#beamGradientV)" strokeWidth="3" fill="none" filter="url(#glow)" />
 
-        <path d="M0 300 H160 V380 H280" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M0 350 H100 V420 H140" stroke="#1f2937" strokeWidth="1" fill="none" />
+        <path d="M700 0 V150" stroke="#e2e8f0" strokeWidth="3" fill="none" opacity="0.7" />
+        <path d="M700 0 V150" stroke="url(#beamGradientV)" strokeWidth="3" fill="none" filter="url(#glow)" />
 
-        {/* Left vertical traces */}
-        <path d="M140 0 V220 L160 240 V300" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M140 0 V220 L160 240 V300"
-          stroke="url(#beamGradientV)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
+        <path d="M700 700 V550" stroke="#e2e8f0" strokeWidth="3" fill="none" opacity="0.7" />
+        <path d="M700 700 V550" stroke="url(#beamGradientV)" strokeWidth="3" fill="none" filter="url(#glow)" />
 
-        <path d="M200 0 V160" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M240 0 V170" stroke="#1f2937" strokeWidth="1" fill="none" />
+        {/* Junction nodes */}
+        <circle cx="100" cy="250" r="7" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="2" />
+        <circle cx="100" cy="250" r="12" fill="url(#pulseGradient)" opacity="0.5" />
+        <circle cx="130" cy="280" r="6" fill="#0ea5e9" filter="url(#glowCyan)" opacity="0.7">
+          <animate attributeName="opacity" values="0.7;0.4;0.7" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="380" cy="280" r="7" fill="#f8fafc" filter="url(#glowStrong)">
+          <animate attributeName="r" values="7;8;7" dur="2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="380" cy="360" r="7" fill="#f8fafc" filter="url(#glowStrong)">
+          <animate attributeName="r" values="7;8;7" dur="2.5s" repeatCount="indefinite" />
+        </circle>
 
-        {/* Left bottom traces */}
-        <path d="M0 450 H160 V380" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M0 500 H100 V420" stroke="#1f2937" strokeWidth="1" fill="none" />
-        <path d="M0 550 H120 V470" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M60 700 V580 H140" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M60 700 V580 H140"
-          stroke="url(#beamGradientV)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-        <path d="M100 700 V600" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M140 700 V620" stroke="#1f2937" strokeWidth="1" fill="none" />
-
-        {/* ===== DETAILED PCB TRACES - Far Right ===== */}
-
-        {/* Far right complex trace group */}
-        <path d="M1400 80 H1280 V180 H1320" stroke="#1f2937" strokeWidth="1.5" fill="none" />
-        <path d="M1400 120 H1300" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M1400 160 H1310" stroke="#1f2937" strokeWidth="1" fill="none" />
-        <path d="M1360 0 V60 H1280 V120" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M1320 0 V90 H1280" stroke="#1f2937" strokeWidth="1" fill="none" />
-
-        {/* Main right traces with animation */}
-        <path d="M1400 250 H1180 L1140 320 H1020" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M1400 250 H1180 L1140 320 H1020"
-          stroke="url(#beamGradientR)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        <path d="M1400 300 H1240 V380 H1120" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M1400 350 H1300 V420 H1260" stroke="#1f2937" strokeWidth="1" fill="none" />
-
-        {/* Right vertical traces */}
-        <path d="M1260 0 V220 L1240 240 V300" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M1260 0 V220 L1240 240 V300"
-          stroke="url(#beamGradientV)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        <path d="M1200 0 V160" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M1160 0 V170" stroke="#1f2937" strokeWidth="1" fill="none" />
-
-        {/* Right bottom traces */}
-        <path d="M1400 450 H1240 V380" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M1400 500 H1300 V420" stroke="#1f2937" strokeWidth="1" fill="none" />
-        <path d="M1400 550 H1280 V470" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M1340 700 V580 H1260" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M1340 700 V580 H1260"
-          stroke="url(#beamGradientV)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-        <path d="M1300 700 V600" stroke="#374151" strokeWidth="1" fill="none" />
-        <path d="M1260 700 V620" stroke="#1f2937" strokeWidth="1" fill="none" />
-
-        {/* ===== CENTER CONNECTION TRACES ===== */}
-
-        {/* Traces connecting to center - Left side */}
-        <path d="M380 280 H560 V340" stroke="#6b7280" strokeWidth="2" fill="none" />
-        <path
-          d="M380 280 H560 V340"
-          stroke="url(#beamGradientH)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        <path d="M380 360 H560 V360" stroke="#6b7280" strokeWidth="2" fill="none" />
-        <path
-          d="M380 360 H560 V360"
-          stroke="url(#beamGradientH)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        {/* Extended fan-in from left into central chip */}
-        <path d="M560 340 H660 L700 350" stroke="#9ca3af" strokeWidth="2" fill="none" />
-        <path
-          d="M560 340 H660 L700 350"
-          stroke="url(#beamGradientH)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glowStrong)"
-        />
-        <path d="M560 360 H660 L700 366" stroke="#6b7280" strokeWidth="1.7" fill="none" />
-        <path
-          d="M560 360 H660 L700 366"
-          stroke="url(#beamGradientH)"
-          strokeWidth="1.7"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        <path d="M300 320 H420 V340" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M320 400 H440 V380" stroke="#374151" strokeWidth="1.5" fill="none" />
-
-        {/* Traces connecting to center - Right side */}
-        <path d="M1020 280 H840 V340" stroke="#6b7280" strokeWidth="2" fill="none" />
-        <path
-          d="M1020 280 H840 V340"
-          stroke="url(#beamGradientR)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        <path d="M1020 360 H840 V360" stroke="#6b7280" strokeWidth="2" fill="none" />
-        <path
-          d="M1020 360 H840 V360"
-          stroke="url(#beamGradientR)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        {/* Extended fan-in from right into central chip */}
-        <path d="M840 340 H740 L700 350" stroke="#9ca3af" strokeWidth="2" fill="none" />
-        <path
-          d="M840 340 H740 L700 350"
-          stroke="url(#beamGradientR)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glowStrong)"
-        />
-        <path d="M840 360 H740 L700 366" stroke="#6b7280" strokeWidth="1.7" fill="none" />
-        <path
-          d="M840 360 H740 L700 366"
-          stroke="url(#beamGradientR)"
-          strokeWidth="1.7"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        <path d="M1100 320 H980 V340" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M1080 400 H960 V380" stroke="#374151" strokeWidth="1.5" fill="none" />
-
-        {/* Top center traces */}
-        <path d="M600 160 V220 H700 V160" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M650 100 V160 H750 V100" stroke="#1f2937" strokeWidth="1" fill="none" />
-        <path d="M700 0 V150" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M700 0 V150"
-          stroke="url(#beamGradientV)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        {/* Bottom center traces */}
-        <path d="M600 540 V480 H700 V540" stroke="#374151" strokeWidth="1.5" fill="none" />
-        <path d="M650 600 V540 H750 V600" stroke="#1f2937" strokeWidth="1" fill="none" />
-        <path d="M700 700 V550" stroke="#4b5563" strokeWidth="2" fill="none" />
-        <path
-          d="M700 700 V550"
-          stroke="url(#beamGradientV)"
-          strokeWidth="2"
-          fill="none"
-          filter="url(#glow)"
-        />
-
-        {/* ===== CIRCUIT NODES & COMPONENTS ===== */}
-
-        {/* Junction nodes - Left side */}
-        <circle cx="100" cy="250" r="6" fill="#111827" stroke="#6b7280" strokeWidth="1" />
-        <circle cx="100" cy="250" r="10" fill="url(#pulseGradient)" opacity="0.5" />
-        <circle cx="130" cy="280" r="5" fill="#a5b4fc" filter="url(#glow)" />
-        <circle cx="260" cy="320" r="5" fill="#a5b4fc" filter="url(#glow)" />
-        <circle cx="380" cy="280" r="6" fill="#c7d2fe" filter="url(#glowStrong)" />
-        <circle cx="380" cy="360" r="6" fill="#c7d2fe" filter="url(#glowStrong)" />
-
-        <circle cx="160" cy="80" r="4" fill="#4b5563" />
-        <circle cx="160" cy="160" r="4" fill="#4b5563" />
-        <circle cx="160" cy="240" r="5" fill="#a5b4fc" filter="url(#glow)" />
-
-        <circle cx="80" cy="620" r="5" fill="#a5b4fc" filter="url(#glow)" />
-        <circle cx="100" cy="560" r="5" fill="#a5b4fc" filter="url(#glow)" />
-
-        {/* Junction nodes - Right side */}
-        <circle cx="1300" cy="250" r="6" fill="#111827" stroke="#6b7280" strokeWidth="1" />
-        <circle cx="1300" cy="250" r="10" fill="url(#pulseGradient)" opacity="0.5" />
-        <circle cx="1270" cy="280" r="5" fill="#a5b4fc" filter="url(#glow)" />
-        <circle cx="1140" cy="320" r="5" fill="#a5b4fc" filter="url(#glow)" />
-        <circle cx="1020" cy="280" r="6" fill="#c7d2fe" filter="url(#glowStrong)" />
-        <circle cx="1020" cy="360" r="6" fill="#c7d2fe" filter="url(#glowStrong)" />
-
-        <circle cx="1240" cy="80" r="4" fill="#4b5563" />
-        <circle cx="1240" cy="160" r="4" fill="#4b5563" />
-        <circle cx="1240" cy="240" r="5" fill="#a5b4fc" filter="url(#glow)" />
-
-        <circle cx="1320" cy="620" r="5" fill="#a5b4fc" filter="url(#glow)" />
-        <circle cx="1300" cy="560" r="5" fill="#a5b4fc" filter="url(#glow)" />
+        <circle cx="1300" cy="250" r="7" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="2" />
+        <circle cx="1300" cy="250" r="12" fill="url(#pulseGradient)" opacity="0.5" />
+        <circle cx="1270" cy="280" r="6" fill="#0ea5e9" filter="url(#glowCyan)" opacity="0.7">
+          <animate attributeName="opacity" values="0.7;0.4;0.7" dur="2.2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="1020" cy="280" r="7" fill="#f8fafc" filter="url(#glowStrong)">
+          <animate attributeName="r" values="7;8;7" dur="2.2s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="1020" cy="360" r="7" fill="#f8fafc" filter="url(#glowStrong)">
+          <animate attributeName="r" values="7;8;7" dur="2.7s" repeatCount="indefinite" />
+        </circle>
 
         {/* Center connection nodes */}
-        <circle cx="440" cy="300" r="4" fill="#e0e7ff" filter="url(#glow)" />
-        <circle cx="500" cy="320" r="4" fill="#e0e7ff" filter="url(#glow)" />
-        <circle cx="440" cy="350" r="4" fill="#e0e7ff" filter="url(#glow)" />
-        <circle cx="500" cy="340" r="4" fill="#e0e7ff" filter="url(#glow)" />
-
-        <circle cx="960" cy="300" r="4" fill="#e0e7ff" filter="url(#glow)" />
-        <circle cx="900" cy="320" r="4" fill="#e0e7ff" filter="url(#glow)" />
-        <circle cx="960" cy="350" r="4" fill="#e0e7ff" filter="url(#glow)" />
-        <circle cx="900" cy="340" r="4" fill="#e0e7ff" filter="url(#glow)" />
+        <circle cx="440" cy="300" r="5" fill="#e2e8f0" filter="url(#glow)">
+          <animate attributeName="r" values="5;6;5" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+        <circle cx="960" cy="300" r="5" fill="#e2e8f0" filter="url(#glow)">
+          <animate attributeName="r" values="5;6;5" dur="1.9s" repeatCount="indefinite" />
+        </circle>
 
         {/* Small scattered nodes */}
-        <circle cx="60" cy="100" r="3" fill="#4b5563" />
-        <circle cx="80" cy="200" r="3" fill="#374151" />
-        <circle cx="40" cy="300" r="3" fill="#374151" />
-        <circle cx="100" cy="420" r="3" fill="#374151" />
-        <circle cx="180" cy="100" r="3" fill="#4b5563" />
-        <circle cx="220" cy="280" r="3" fill="#374151" />
+        <circle cx="60" cy="100" r="4" fill="#94a3b8" />
+        <circle cx="80" cy="200" r="4" fill="#cbd5e1" />
+        <circle cx="1340" cy="100" r="4" fill="#94a3b8" />
+        <circle cx="1320" cy="200" r="4" fill="#cbd5e1" />
 
-        <circle cx="1340" cy="100" r="3" fill="#4b5563" />
-        <circle cx="1320" cy="200" r="3" fill="#374151" />
-        <circle cx="1360" cy="300" r="3" fill="#374151" />
-        <circle cx="1300" cy="420" r="3" fill="#374151" />
-        <circle cx="1220" cy="100" r="3" fill="#4b5563" />
-        <circle cx="1180" cy="280" r="3" fill="#374151" />
-
-        {/* ===== ELECTRONIC COMPONENTS - Light on dark ===== */}
-
-        {/* Capacitors - Left side */}
-        <g transform="translate(50, 180)">
-          <rect x="0" y="0" width="16" height="24" rx="2" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="8" y1="-4" x2="8" y2="0" stroke="#6b7280" strokeWidth="2" />
-          <line x1="8" y1="24" x2="8" y2="28" stroke="#6b7280" strokeWidth="2" />
-          <rect x="3" y="6" width="10" height="12" fill="#1f2937" />
-        </g>
-
-        <g transform="translate(180, 420)">
-          <rect x="0" y="0" width="16" height="24" rx="2" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="8" y1="-4" x2="8" y2="0" stroke="#6b7280" strokeWidth="2" />
-          <line x1="8" y1="24" x2="8" y2="28" stroke="#6b7280" strokeWidth="2" />
-          <rect x="3" y="6" width="10" height="12" fill="#1f2937" />
-        </g>
-
-        {/* Capacitors - Right side */}
-        <g transform="translate(1334, 180)">
-          <rect x="0" y="0" width="16" height="24" rx="2" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="8" y1="-4" x2="8" y2="0" stroke="#6b7280" strokeWidth="2" />
-          <line x1="8" y1="24" x2="8" y2="28" stroke="#6b7280" strokeWidth="2" />
-          <rect x="3" y="6" width="10" height="12" fill="#1f2937" />
-        </g>
-
-        <g transform="translate(1204, 420)">
-          <rect x="0" y="0" width="16" height="24" rx="2" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="8" y1="-4" x2="8" y2="0" stroke="#6b7280" strokeWidth="2" />
-          <line x1="8" y1="24" x2="8" y2="28" stroke="#6b7280" strokeWidth="2" />
-          <rect x="3" y="6" width="10" height="12" fill="#1f2937" />
-        </g>
-
-        {/* Resistors - Left side */}
-        <g transform="translate(30, 340)">
-          <rect x="0" y="0" width="24" height="10" rx="1" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="-6" y1="5" x2="0" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <line x1="24" y1="5" x2="30" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <rect x="4" y="2" width="3" height="6" fill="#a5b4fc" opacity="0.7" />
-          <rect x="9" y="2" width="3" height="6" fill="#4b5563" />
-          <rect x="14" y="2" width="3" height="6" fill="#a5b4fc" opacity="0.7" />
-        </g>
-
-        <g transform="translate(240, 220)">
-          <rect x="0" y="0" width="24" height="10" rx="1" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="-6" y1="5" x2="0" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <line x1="24" y1="5" x2="30" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <rect x="4" y="2" width="3" height="6" fill="#c7d2fe" opacity="0.7" />
-          <rect x="9" y="2" width="3" height="6" fill="#4b5563" />
-          <rect x="14" y="2" width="3" height="6" fill="#c7d2fe" opacity="0.7" />
-        </g>
-
-        {/* Resistors - Right side */}
-        <g transform="translate(1346, 340)">
-          <rect x="0" y="0" width="24" height="10" rx="1" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="-6" y1="5" x2="0" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <line x1="24" y1="5" x2="30" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <rect x="4" y="2" width="3" height="6" fill="#a5b4fc" opacity="0.7" />
-          <rect x="9" y="2" width="3" height="6" fill="#4b5563" />
-          <rect x="14" y="2" width="3" height="6" fill="#a5b4fc" opacity="0.7" />
-        </g>
-
-        <g transform="translate(1136, 220)">
-          <rect x="0" y="0" width="24" height="10" rx="1" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-          <line x1="-6" y1="5" x2="0" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <line x1="24" y1="5" x2="30" y2="5" stroke="#6b7280" strokeWidth="1.5" />
-          <rect x="4" y="2" width="3" height="6" fill="#c7d2fe" opacity="0.7" />
-          <rect x="9" y="2" width="3" height="6" fill="#4b5563" />
-          <rect x="14" y="2" width="3" height="6" fill="#c7d2fe" opacity="0.7" />
-        </g>
-
-        {/* Memory Chips - Left side */}
+        {/* Memory Chips */}
         <g transform="translate(280, 480)">
-          <rect x="0" y="0" width="60" height="40" rx="3" fill="#1f2937" stroke="#4b5563" strokeWidth="1" />
-          <rect x="4" y="4" width="52" height="32" rx="2" fill="#111827" stroke="#374151" strokeWidth="0.5" />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect key={`mem-pin-t-${i}`} x={8 + i * 8} y={-4} width={4} height={4} fill="#6b7280" rx="0.5" />
-          ))}
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect key={`mem-pin-b-${i}`} x={8 + i * 8} y={40} width={4} height={4} fill="#6b7280" rx="0.5" />
-          ))}
-          <text x="30" y="24" textAnchor="middle" fontSize="7" fill="#9ca3af" fontFamily="monospace">
-            RAM
-          </text>
-        </g>
-
-        {/* Memory Chips - Right side */}
-        <g transform="translate(1060, 480)">
-          <rect x="0" y="0" width="60" height="40" rx="3" fill="#1f2937" stroke="#4b5563" strokeWidth="1" />
-          <rect x="4" y="4" width="52" height="32" rx="2" fill="#111827" stroke="#374151" strokeWidth="0.5" />
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect key={`mem-pin-t2-${i}`} x={8 + i * 8} y={-4} width={4} height={4} fill="#6b7280" rx="0.5" />
-          ))}
-          {[0, 1, 2, 3, 4, 5].map((i) => (
-            <rect key={`mem-pin-b2-${i}`} x={8 + i * 8} y={40} width={4} height={4} fill="#6b7280" rx="0.5" />
-          ))}
-          <text x="30" y="24" textAnchor="middle" fontSize="7" fill="#9ca3af" fontFamily="monospace">
-            VRAM
-          </text>
-        </g>
-
-        {/* Small ICs scattered - Left */}
-        <g transform="translate(140, 500)">
-          <rect x="0" y="0" width="32" height="20" rx="2" fill="#0f172a" />
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={`ic-pin-${i}`} x={4 + i * 7} y={-3} width={3} height={3} fill="#6b7280" />
-          ))}
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={`ic-pin-b-${i}`} x={4 + i * 7} y={20} width={3} height={3} fill="#6b7280" />
-          ))}
-          <circle cx="6" cy="10" r="2" fill="#a5b4fc" opacity="0.8">
-            <animate attributeName="opacity" values="0.8;0.3;0.8" dur="1.5s" repeatCount="indefinite" />
+          <rect x="0" y="0" width="64" height="44" rx="4" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
+          <rect x="5" y="5" width="54" height="34" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="32" y="26" textAnchor="middle" fontSize="8" fill="#64748b" fontFamily="monospace" fontWeight="bold">RAM</text>
+          <circle cx="32" cy="20" r="3" fill="#0ea5e9" opacity="0.5">
+            <animate attributeName="opacity" values="0.5;0.2;0.5" dur="2s" repeatCount="indefinite" />
           </circle>
         </g>
 
-        {/* Small ICs scattered - Right */}
-        <g transform="translate(1228, 500)">
-          <rect x="0" y="0" width="32" height="20" rx="2" fill="#0f172a" />
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={`ic-pin2-${i}`} x={4 + i * 7} y={-3} width={3} height={3} fill="#6b7280" />
-          ))}
-          {[0, 1, 2, 3].map((i) => (
-            <rect key={`ic-pin2-b-${i}`} x={4 + i * 7} y={20} width={3} height={3} fill="#6b7280" />
-          ))}
-          <circle cx="6" cy="10" r="2" fill="#a5b4fc" opacity="0.8">
-            <animate attributeName="opacity" values="0.3;0.8;0.3" dur="1.5s" repeatCount="indefinite" />
+        <g transform="translate(1056, 480)">
+          <rect x="0" y="0" width="64" height="44" rx="4" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
+          <rect x="5" y="5" width="54" height="34" rx="3" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1" />
+          <text x="32" y="26" textAnchor="middle" fontSize="8" fill="#64748b" fontFamily="monospace" fontWeight="bold">VRAM</text>
+          <circle cx="32" cy="20" r="3" fill="#0ea5e9" opacity="0.5">
+            <animate attributeName="opacity" values="0.2;0.5;0.2" dur="2s" repeatCount="indefinite" />
           </circle>
         </g>
 
-        {/* Vias (through-hole connections) */}
-        {[ 
-          [180, 240],
-          [220, 300],
-          [260, 380],
-          [300, 260],
-          [340, 420],
-          [1220, 240],
-          [1180, 300],
-          [1140, 380],
-          [1100, 260],
-          [1060, 420],
-          [420, 460],
-          [480, 500],
-          [920, 460],
-          [880, 500],
-          [580, 200],
-          [620, 160],
-          [780, 160],
-          [820, 200],
-          [580, 500],
-          [620, 540],
-          [780, 540],
-          [820, 500],
-        ].map(([cx, cy], i) => (
-          <g key={`via-${i}`}>
-            <circle cx={cx} cy={cy} r="6" fill="#111827" stroke="#4b5563" strokeWidth="1" />
-            <circle cx={cx} cy={cy} r="3" fill="#1f2937" />
-          </g>
-        ))}
+        {/* Animated data packets */}
+        <circle r="5" fill="url(#dataPacketGrad)" filter="url(#glow)">
+          <animateMotion path="M0 250 H220 L260 320 H380" dur="3s" repeatCount="indefinite" />
+        </circle>
+        <circle r="5" fill="url(#dataPacketGrad)" filter="url(#glow)">
+          <animateMotion path="M1400 250 H1180 L1140 320 H1020" dur="3.5s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4" fill="url(#dataPacketGrad)" filter="url(#glow)">
+          <animateMotion path="M140 0 V220 L160 240 V300" dur="2.8s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4" fill="url(#dataPacketGrad)" filter="url(#glow)">
+          <animateMotion path="M1260 0 V220 L1240 240 V300" dur="3.2s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4" fill="url(#dataPacketGrad)" filter="url(#glow)">
+          <animateMotion path="M700 0 V150" dur="2.5s" repeatCount="indefinite" />
+        </circle>
+        <circle r="4" fill="url(#dataPacketGrad)" filter="url(#glow)">
+          <animateMotion path="M700 700 V550" dur="3s" repeatCount="indefinite" />
+        </circle>
       </svg>
-
 
       {/* Central Processor Chip */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <div className="relative">
-          {/* Outer glow effect */}
-          <div className="absolute -inset-8 bg-indigo-500/10 rounded-3xl blur-3xl animate-pulse" />
+          {/* Outer glow ring */}
+          <div className="absolute -inset-12 bg-gradient-to-r from-sky-200/40 via-blue-200/40 to-sky-200/40 rounded-[2.5rem] blur-3xl animate-pulse" />
+          <div className="absolute -inset-8 bg-gradient-to-br from-sky-100/30 via-blue-100/30 to-sky-100/30 rounded-[2rem] blur-2xl" />
 
-          {/* Outer frame with pins - light on dark */}
-          <div className="relative w-64 h-64 bg-gradient-to-br from-[#1f2937] to-[#111827] rounded-2xl border-2 border-[#4b5563] shadow-2xl shadow-indigo-500/20 flex items-center justify-center">
-            {/* Inner frame layers */}
-            <div className="absolute inset-2 rounded-xl border-2 border-[#374151]" />
-            <div className="absolute inset-4 rounded-lg border border-[#374151]" />
+          {/* Outer frame with pins */}
+          <div className="relative w-72 h-72 bg-gradient-to-br from-slate-100 via-white to-slate-50 rounded-3xl border-4 border-slate-300 shadow-2xl shadow-slate-300/40 flex items-center justify-center">
+            <div className="absolute inset-3 rounded-[1.4rem] border-2 border-slate-200 opacity-60" />
+            <div className="absolute inset-5 rounded-[1.2rem] border border-slate-200 opacity-40" />
 
             {/* PCB texture pattern inside */}
-            <div className="absolute inset-3 rounded-xl overflow-hidden">
-              <svg className="w-full h-full" viewBox="0 0 100 100">
-                <pattern id="chipPattern" width="8" height="8" patternUnits="userSpaceOnUse">
-                  <rect width="8" height="8" fill="#111827" />
-                  <path d="M0 4 H8 M4 0 V8" stroke="#1f2937" strokeWidth="0.5" />
+            <div className="absolute inset-6 rounded-[1.1rem] overflow-hidden bg-slate-50">
+              <svg className="w-full h-full opacity-30" viewBox="0 0 100 100">
+                <pattern id="chipPattern" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill="#f8fafc" />
+                  <path d="M0 3 H6 M3 0 V6" stroke="#e2e8f0" strokeWidth="0.5" />
                 </pattern>
                 <rect width="100" height="100" fill="url(#chipPattern)" />
               </svg>
             </div>
 
-            {/* Inner circuit pattern */}
-            <div className="absolute inset-6 border border-[#374151] rounded-lg">
+            {/* Inner circuit grid */}
+            <div className="absolute inset-8 border-2 border-slate-200/50 rounded-xl">
+              <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 100">
+                <defs>
+                  <pattern id="innerGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+                    <path d="M0 5 H10 M5 0 V10" stroke="#cbd5e1" strokeWidth="0.3" opacity="0.5" />
+                  </pattern>
+                </defs>
+                <rect width="100" height="100" fill="url(#innerGrid)" />
+              </svg>
+              
               {/* Corner memory blocks */}
-              <div className="absolute top-2 left-2 w-12 h-12 border border-[#374151] rounded bg-[#1f2937]">
-                <div className="grid grid-cols-4 gap-0.5 p-1">
+              <div className="absolute top-2 left-2 w-14 h-14 border-2 border-slate-300 rounded-lg bg-slate-50">
+                <div className="grid grid-cols-4 gap-1 p-1.5">
                   {[...Array(16)].map((_, i) => (
-                    <div key={i} className="w-2 h-2 bg-[#111827] rounded-sm" />
+                    <div key={i} className="w-2.5 h-2.5 bg-slate-200 rounded-sm">
+                      {i % 3 === 0 && <div className="w-full h-full bg-sky-400 rounded-sm animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />}
+                    </div>
                   ))}
                 </div>
               </div>
-              <div className="absolute top-2 right-2 w-12 h-12 border border-[#374151] rounded bg-[#1f2937]">
-                <div className="grid grid-cols-4 gap-0.5 p-1">
+              <div className="absolute top-2 right-2 w-14 h-14 border-2 border-slate-300 rounded-lg bg-slate-50">
+                <div className="grid grid-cols-4 gap-1 p-1.5">
                   {[...Array(16)].map((_, i) => (
-                    <div key={i} className="w-2 h-2 bg-[#111827] rounded-sm" />
+                    <div key={i} className="w-2.5 h-2.5 bg-slate-200 rounded-sm">
+                      {i % 4 === 0 && <div className="w-full h-full bg-sky-500 rounded-sm animate-pulse" style={{ animationDelay: `${i * 0.15}s` }} />}
+                    </div>
                   ))}
                 </div>
               </div>
-              <div className="absolute bottom-2 left-2 w-12 h-12 border border-[#374151] rounded bg-[#1f2937]">
-                <div className="grid grid-cols-4 gap-0.5 p-1">
+              <div className="absolute bottom-2 left-2 w-14 h-14 border-2 border-slate-300 rounded-lg bg-slate-50">
+                <div className="grid grid-cols-4 gap-1 p-1.5">
                   {[...Array(16)].map((_, i) => (
-                    <div key={i} className="w-2 h-2 bg-[#111827] rounded-sm" />
+                    <div key={i} className="w-2.5 h-2.5 bg-slate-200 rounded-sm">
+                      {i % 3 === 1 && <div className="w-full h-full bg-slate-400 rounded-sm animate-pulse" style={{ animationDelay: `${i * 0.12}s` }} />}
+                    </div>
                   ))}
                 </div>
               </div>
-              <div className="absolute bottom-2 right-2 w-12 h-12 border border-[#374151] rounded bg-[#1f2937]">
-                <div className="grid grid-cols-4 gap-0.5 p-1">
+              <div className="absolute bottom-2 right-2 w-14 h-14 border-2 border-slate-300 rounded-lg bg-slate-50">
+                <div className="grid grid-cols-4 gap-1 p-1.5">
                   {[...Array(16)].map((_, i) => (
-                    <div key={i} className="w-2 h-2 bg-[#111827] rounded-sm" />
+                    <div key={i} className="w-2.5 h-2.5 bg-slate-200 rounded-sm">
+                      {i % 4 === 1 && <div className="w-full h-full bg-slate-300 rounded-sm animate-pulse" style={{ animationDelay: `${i * 0.1}s` }} />}
+                    </div>
                   ))}
                 </div>
               </div>
 
-              {/* Center traces */}
+              {/* Center cross traces */}
               <div className="absolute inset-0 flex items-center justify-center">
-                <svg className="w-20 h-20" viewBox="0 0 40 40">
-                  <path d="M0 20 H12 M28 20 H40 M20 0 V12 M20 28 V40" stroke="#4b5563" strokeWidth="1" />
-                  <path d="M8 8 L16 16 M24 16 L32 8 M8 32 L16 24 M24 24 L32 32" stroke="#374151" strokeWidth="0.5" />
+                <svg className="w-24 h-24" viewBox="0 0 40 40">
+                  <path d="M0 20 H15 M25 20 H40 M20 0 V15 M20 25 V40" stroke="#94a3b8" strokeWidth="1.5" opacity="0.6" />
+                  <path d="M6 6 L14 14 M26 14 L34 6 M6 34 L14 26 M26 26 L34 34" stroke="#cbd5e1" strokeWidth="1" opacity="0.4" />
+                  <circle cx="20" cy="20" r="4" fill="#0ea5e9" filter="url(#glowCyan)">
+                    <animate attributeName="r" values="4;5;4" dur="1.5s" repeatCount="indefinite" />
+                  </circle>
                 </svg>
               </div>
             </div>
 
-            {/* Center logo */}
-            <div className="relative z-10 w-24 h-24 bg-black rounded-xl flex items-center justify-center shadow-lg border-2 border-[#374151]">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#1f2937] to-black rounded-xl" />
-              <Hexagon className="relative w-12 h-12 text-indigo-400" strokeWidth={1.5} />
-              {/* Status LED */}
-              <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+            {/* Center logo container */}
+            <div className="relative z-10 w-28 h-28 bg-gradient-to-br from-slate-50 via-white to-slate-100 rounded-2xl flex items-center justify-center shadow-xl border-4 border-slate-200">
+              <div className="absolute inset-0 bg-gradient-to-br from-sky-100/30 via-transparent to-blue-100/30 rounded-2xl" />
+              <Hexagon className="relative w-14 h-14 text-sky-500" strokeWidth={1.5} />
+              <div className="absolute top-3 right-3 w-3 h-3 rounded-full bg-sky-400 shadow-lg shadow-sky-400/50 animate-pulse" />
+              <div className="absolute bottom-3 left-3 w-2 h-2 rounded-full bg-slate-400 shadow-lg shadow-slate-400/50 animate-pulse" style={{ animationDelay: '0.5s' }} />
             </div>
           </div>
 
-          {/* Chip pins - top */}
-          <div className="absolute -top-5 left-1/2 -translate-x-1/2 flex gap-2">
-            {[...Array(14)].map((_, i) => (
-              <div key={i} className="w-1.5 h-5 bg-gradient-to-b from-[#9ca3af] to-[#4b5563] rounded-t" />
+          {/* Chip pins */}
+          <div className="absolute -top-6 left-1/2 -translate-x-1/2 flex gap-1.5">
+            {[...Array(16)].map((_, i) => (
+              <div key={i} className="w-2 h-6 bg-gradient-to-b from-slate-300 via-slate-400 to-slate-500 rounded-t shadow-lg shadow-slate-300/30" />
             ))}
           </div>
-          {/* Chip pins - bottom */}
-          <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 flex gap-2">
-            {[...Array(14)].map((_, i) => (
-              <div key={i} className="w-1.5 h-5 bg-gradient-to-t from-[#9ca3af] to-[#4b5563] rounded-b" />
+          <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5">
+            {[...Array(16)].map((_, i) => (
+              <div key={i} className="w-2 h-6 bg-gradient-to-t from-slate-300 via-slate-400 to-slate-500 rounded-b shadow-lg shadow-slate-300/30" />
             ))}
           </div>
-          {/* Chip pins - left */}
-          <div className="absolute -left-5 top-1/2 -translate-y-1/2 flex flex-col gap-2">
-            {[...Array(14)].map((_, i) => (
-              <div key={i} className="w-5 h-1.5 bg-gradient-to-r from-[#9ca3af] to-[#4b5563] rounded-l" />
+          <div className="absolute -left-6 top-1/2 -translate-y-1/2 flex flex-col gap-1.5">
+            {[...Array(16)].map((_, i) => (
+              <div key={i} className="w-6 h-2 bg-gradient-to-r from-slate-300 via-slate-400 to-slate-500 rounded-l shadow-lg shadow-slate-300/30" />
             ))}
           </div>
-          {/* Chip pins - right */}
-          <div className="absolute -right-5 top-1/2 -translate-y-1/2 flex flex-col gap-2">
-            {[...Array(14)].map((_, i) => (
-              <div key={i} className="w-5 h-1.5 bg-gradient-to-l from-[#9ca3af] to-[#4b5563] rounded-r" />
+          <div className="absolute -right-6 top-1/2 -translate-y-1/2 flex flex-col gap-1.5">
+            {[...Array(16)].map((_, i) => (
+              <div key={i} className="w-6 h-2 bg-gradient-to-l from-slate-300 via-slate-400 to-slate-500 rounded-r shadow-lg shadow-slate-300/30" />
             ))}
           </div>
         </div>
       </div>
 
-      {/* Tech Nodes - positioned around the circuit */}
-      {/* Top Left - GitHub */}
-      <TechNode
-        icon={<Github className="w-8 h-8 text-indigo-300" />}
-        position="top-[80px] left-[180px]"
-        size="xl"
-        glow
-      />
-
-      {/* Top Right - Slack */}
-      <TechNode
-        icon={<Slack className="w-8 h-8 text-indigo-300" />}
-        position="top-[80px] right-[180px]"
-        size="xl"
-        glow
-      />
-
-      {/* Mid Left - Code */}
-      <TechNode
-        icon={<Code2 className="w-7 h-7 text-cyan-300" />}
-        position="top-[320px] left-[420px]"
-        size="lg"
-      />
-
-      {/* Mid Right - Container */}
-      <TechNode
-        icon={<Container className="w-7 h-7 text-cyan-300" />}
-        position="top-[320px] right-[420px]"
-        size="lg"
-      />
-
-      {/* Bottom Left - Cloud */}
-      <TechNode
-        icon={<Cloud className="w-9 h-9 text-slate-300" />}
-        position="bottom-[120px] left-[280px]"
-        size="xl"
-        glow
-      />
-
-      {/* Bottom Right - Hexagon */}
-      <TechNode
-        icon={<Hexagon className="w-9 h-9 text-slate-300" />}
-        position="bottom-[120px] right-[280px]"
-        size="xl"
-        glow
-      />
-
-      {/* Additional Nodes from previous error */}
-      {/* Left Middle - Code */}
-      <TechNode icon={<Code2 className="w-5 h-5 text-[#a5b4fc]" />} position="top-[200px] left-[60px]" size="md" />
-
-      {/* Bottom Left - Docker/Container */}
-      <TechNode
-        icon={<Container className="w-6 h-6 text-[#a5b4fc]" />}
-        position="bottom-[140px] left-[160px]"
-        size="lg"
-      />
-
-      {/* Top Right - Slack (duplicate, consider removing or repositioning) */}
-      {/* <TechNode
-        icon={<Slack className="w-6 h-6 text-[#a5b4fc]" />}
-        position="top-[80px] right-[180px]"
-        size="lg"
-        glow
-      /> */}
-
-      {/* Right Middle - Node.js */}
-      <TechNode
-        icon={<span className="text-sm font-bold text-[#a5b4fc]">JS</span>}
-        position="top-[200px] right-[60px]"
-        size="md"
-      />
-
-      {/* Bottom Right - AWS */}
-      <TechNode
-        icon={<Cloud className="w-6 h-6 text-[#ff9900]" />}
-        position="bottom-[140px] right-[160px]"
-        size="lg"
-        label="aws"
-      />
+      {/* Tech Nodes */}
+      <TechNode icon={<Github className="w-8 h-8 text-slate-600" />} position="top-[80px] left-[180px]" size="xl" glow />
+      <TechNode icon={<Slack className="w-8 h-8 text-slate-600" />} position="top-[80px] right-[180px]" size="xl" glow />
+      <TechNode icon={<Code2 className="w-7 h-7 text-sky-500" />} position="top-[320px] left-[420px]" size="lg" />
+      <TechNode icon={<Container className="w-7 h-7 text-sky-500" />} position="top-[320px] right-[420px]" size="lg" />
+      <TechNode icon={<Cloud className="w-9 h-9 text-slate-500" />} position="bottom-[120px] left-[280px]" size="xl" glow />
+      <TechNode icon={<Hexagon className="w-9 h-9 text-slate-500" />} position="bottom-[120px] right-[280px]" size="xl" glow />
+      <TechNode icon={<Code2 className="w-5 h-5 text-slate-400" />} position="top-[200px] left-[60px]" size="md" />
+      <TechNode icon={<Container className="w-6 h-6 text-slate-400" />} position="bottom-[140px] left-[160px]" size="lg" />
+      <TechNode icon={<span className="text-sm font-bold text-slate-400">JS</span>} position="top-[200px] right-[60px]" size="md" />
+      <TechNode icon={<Cloud className="w-6 h-6 text-slate-400" />} position="bottom-[140px] right-[160px]" size="lg" label="aws" />
     </div>
   )
 }

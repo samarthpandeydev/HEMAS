@@ -60,42 +60,47 @@ export function FinalCtaSection() {
   }, [svgContent])
 
   return (
-    <section className="relative w-full bg-black py-12 md:py-16 border-t border-white/5 overflow-hidden">
-      <div className="mx-auto max-w-5xl px-4 md:px-8">
-        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/40">
-          <div className="absolute inset-0">
-            {svgContent ? (
-              <div
-                id="map-svg"
-                className="h-full w-full overflow-hidden"
-                dangerouslySetInnerHTML={{ __html: svgContent }}
-              />
-            ) : (
-              <div className="h-full w-full bg-gray-900 animate-pulse" />
-            )}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
-          </div>
+    <section className="relative w-full bg-white pt-32 md:pt-48 pb-12 overflow-hidden">
+      <div className="relative mx-auto max-w-6xl px-6 md:px-12">
+        <div className="flex flex-col items-center text-center space-y-12">
+          <h3 className="text-4xl md:text-6xl lg:text-[72px] font-medium tracking-tight text-gray-400 leading-[1.1] max-w-5xl mx-auto">
+            Work seamlessly with a creative team that's built to match your pace and <span className="text-gray-900">exceed your expectations.</span>
+          </h3>
 
-          <div className="relative z-10 flex flex-col items-center justify-center gap-6 px-6 py-16 md:px-10 md:py-20 text-center">
-            <p className="text-[11px] md:text-xs uppercase tracking-[0.3em] text-white/60">
-              Global memory fabric
-            </p>
-            <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
-              <a href="/demo" className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white text-black px-5 py-2 text-xs md:text-sm font-medium tracking-wide hover:bg-transparent hover:text-white transition-colors">
-                Book a demo
-              </a>
-              <button className="inline-flex items-center justify-center rounded-full border border-white/15 bg-transparent text-xs md:text-sm font-medium text-white/80 px-5 py-2 hover:border-white/40 hover:text-white transition-colors">
-                Talk to sales -&gt;
-              </button>
-            </div>
+          <div className="flex flex-col items-center gap-4">
+            <a 
+              href="mailto:hello@statelayer.ai" 
+              className="group relative flex items-center gap-3 bg-[#1a1a1a] rounded-full pl-1.5 pr-6 py-1.5 transition-transform hover:scale-105"
+            >
+              <div className="w-10 h-10 rounded-full overflow-hidden border border-white/10">
+                <img 
+                  src="https://avatar.vercel.sh/statelayer" 
+                  alt="Founder" 
+                  className="w-full h-full object-cover grayscale"
+                />
+              </div>
+              <div className="flex flex-col items-start leading-tight">
+                <span className="text-white text-sm font-medium flex items-center gap-1">
+                  Book a Call <span className="text-gray-400 group-hover:translate-x-0.5 transition-transform">→</span>
+                </span>
+                <span className="text-gray-500 text-[10px]">Let's talk about your project</span>
+              </div>
+            </a>
           </div>
         </div>
 
-        <div className="mt-10 md:mt-12 border-t border-white/10 pt-5 text-xs md:text-sm text-white/40 flex flex-col md:flex-row md:items-center md:justify-between gap-2 md:gap-3">
-          <span className="text-center md:text-left">&copy; {year} HEMAS. All rights reserved.</span>
-          <div className="flex items-center justify-center gap-4 text-[11px] md:text-xs">
-            <a href="/privacy" className="text-white/55 hover:text-white transition-colors">Privacy</a>
-            <a href="/terms" className="text-white/55 hover:text-white transition-colors">Terms</a>
+        <div className="relative mt-32 md:mt-48 select-none pointer-events-none">
+          <h2 className="text-[20vw] md:text-[22vw] font-bold tracking-tighter text-center leading-none bg-gradient-to-b from-gray-200 to-white bg-clip-text text-transparent">
+            StateLayer
+          </h2>
+        </div>
+
+        <div className="mt-12 flex flex-col md:flex-row items-center justify-between gap-6 text-[11px] text-gray-400 font-normal">
+          <span>&copy; {year} STATELAYER. All rights reserved.</span>
+          <div className="flex items-center gap-8 text-gray-900">
+            <a href="/terms" className="hover:opacity-60 transition-opacity">Terms of Service</a>
+            <a href="/privacy" className="hover:opacity-60 transition-opacity">Privacy Policy</a>
+            <a href="/cookies" className="hover:opacity-60 transition-opacity">Cookie Policy</a>
           </div>
         </div>
       </div>

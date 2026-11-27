@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation'
+import { redirect } from "next/navigation";
 
-export default function ResearchRedirect({ params }: { params: { slug: string } }) {
-  redirect('/')
+export default function ResearchSlugRedirect() {
+  redirect("/blog");
 }

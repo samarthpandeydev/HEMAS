@@ -11,9 +11,9 @@ const steps = [
 ];
 
 const codeSnippet = `
-from hemas import HemasClient
+from statelayer import StateLayerClient
 
-client = HemasClient(api_key="sk_...")
+client = StateLayerClient(api_key="sk_...")
 
 # Search with synthesized insights
 results = client.search(
@@ -91,17 +91,17 @@ export function SystemArchitectureSection() {
   };
 
   return (
-    <section className="relative w-full bg-black py-24 md:py-32 border-t border-white/5">
+    <section className="relative w-full bg-white py-24 md:py-32 border-t border-gray-100">
       <div className="mx-auto max-w-5xl px-4 md:px-8 text-center">
         <div className="space-y-4 mb-12 md:mb-16">
-          <p className="text-[10px] tracking-[0.28em] text-white/45 uppercase">
+          <p className="text-[10px] tracking-[0.28em] text-gray-400 uppercase">
             System Architecture
           </p>
-          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-semibold tracking-tight text-white">
+          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-light tracking-normal text-gray-900">
             The Journey of a Thought
           </h2>
-          <p className="mx-auto max-w-3xl text-sm md:text-base text-white/60">
-            HEMAS treats every piece of data as a living thought, processing it through a multi-layer ad cognitive architecture. This is how a simple query evolves from a spark of input to a synthesized insight.
+          <p className="mx-auto max-w-3xl text-sm md:text-base text-gray-600">
+            StateLayer treats every piece of data as a living thought, processing it through a multi-layer ad cognitive architecture. This is how a simple query evolves from a spark of input to a synthesized insight.
           </p>
         </div>
 

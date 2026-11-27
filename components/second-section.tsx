@@ -45,29 +45,29 @@ export function SecondSection() {
 
   const getDotColor = (state: DotState) => {
     switch (state) {
-      case 1: return '#06b6d4'; // Highlighting (cyan)
-      case 2: return 'rgba(255, 255, 255, 0.4)'; // On (dim white)
-      default: return 'rgba(255, 255, 255, 0.1)'; // Off
+      case 1: return '#8a847a'; // Highlighting (warm soft)
+      case 2: return 'rgba(44, 42, 38, 0.35)'; // On
+      default: return 'rgba(44, 42, 38, 0.08)'; // Off
     }
   };
 
   return (
-    <section className="relative w-full bg-black py-32 md:py-40 border-t border-white/5">
+    <section className="relative w-full bg-[var(--cream)] py-32 md:py-40 border-t border-[var(--line)]">
       <div className="container mx-auto px-4 md:px-8 text-center mb-12 md:mb-16">
-        <h2 className="text-3xl md:text-4xl font-semibold text-white">
+        <h2 className="text-3xl md:text-4xl font-light text-[var(--ink)]">
           The Living Web: Where Digital Minds Persist
         </h2>
-        <p className="mt-4 max-w-3xl mx-auto text-base md:text-lg text-neutral-400">
+        <p className="mt-4 max-w-3xl mx-auto text-base md:text-lg text-[var(--ink-muted)] font-light">
           Today's internet is stateless. AI agents and digital twins are summoned, perform a task, and vanish, forgetting everything. We're building the missing layer: a persistent, memory-rich environment where digital entities have a continuous existence, allowing them to learn, evolve, and build relationships over time.
         </p>
-        <p className="mt-4 max-w-3xl mx-auto text-base md:text-lg text-neutral-400">
+        <p className="mt-4 max-w-3xl mx-auto text-base md:text-lg text-[var(--ink-muted)] font-light">
           This isn't just storage; it's a true cognitive space. Here, your AI can learn from every interaction, digital twins can model complex systems with fidelity, and sovereign agents can collaborate securely, building collective intelligence. It's the foundation for a web that remembers, reasons, and grows alongside us.
         </p>
       </div>
       <div className="mx-auto flex items-center justify-center px-4">
         <div className="relative w-full max-w-4xl">
           <div
-            className="absolute -inset-x-12 -inset-y-20 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(60,80,150,0.15)_0%,rgba(60,80,150,0.0)_70%)]"
+            className="absolute -inset-x-12 -inset-y-20 -z-10 bg-[radial-gradient(circle_at_50%_50%,rgba(44,42,38,0.05)_0%,rgba(44,42,38,0)_70%)]"
             style={{ clipPath: 'inset(0 0 0 0 round 40px)' }}
           />
           <div className="grid grid-cols-12 md:grid-cols-24 gap-1 md:gap-1.5">

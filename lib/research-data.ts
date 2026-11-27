@@ -36,7 +36,7 @@ export const researchArticles: ResearchArticle[] = [
       {
         heading: "Memory architectures under test",
         body:
-          "The benchmark compares stateless RAG pipelines, naive chat-history memory, and structured memory OSes like HEMAS. We look at how each architecture handles signal drift, duplication, and decay. Systems that simply append more tokens quickly drown important signals in noise, while architectures with typed memories and evolution policies maintain a much sharper long-term profile.",
+          "The benchmark compares stateless RAG pipelines, naive chat-history memory, and structured memory OSes like StateLayer. We look at how each architecture handles signal drift, duplication, and decay. Systems that simply append more tokens quickly drown important signals in noise, while architectures with typed memories and evolution policies maintain a much sharper long-term profile.",
       },
       {
         heading: "What good looks like",
@@ -103,7 +103,7 @@ export const researchArticles: ResearchArticle[] = [
       {
         heading: "Outcomes on real workloads",
         body:
-          "On multi-agent customer support and research-assistant workloads, guided swarms show higher task completion rates with fewer contradictory answers. The key is not just better models, but a shared memory that encodes who wrote what, when, and under which assumptions—metadata that HEMAS stores natively.",
+          "On multi-agent customer support and research-assistant workloads, guided swarms show higher task completion rates with fewer contradictory answers. The key is not just better models, but a shared memory that encodes who wrote what, when, and under which assumptions—metadata that StateLayer stores natively.",
       },
     ],
   },

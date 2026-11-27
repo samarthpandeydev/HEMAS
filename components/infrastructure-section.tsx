@@ -17,17 +17,18 @@ export function InfrastructureSection() {
   });
 
   return (
-    <section ref={targetRef} className="relative w-full bg-black py-24 md:py-32 border-t border-white/5 h-[500vh]">
+    <section ref={targetRef} className="relative w-full bg-white py-24 md:py-32 border-t border-gray-100 h-[500vh]">
       <div className="sticky top-0 h-screen flex flex-col items-center justify-center">
         <div className="text-center space-y-4 mb-16 md:mb-20 px-4">
-          <p className="text-[10px] tracking-[0.28em] text-white/45 uppercase">
+          <p className="text-[10px] tracking-[0.28em] text-gray-400 uppercase">
             System Architecture
           </p>
-          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-semibold tracking-tight text-white">
+          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-normal tracking-normal text-gray-900">
+          <h2 className="text-2xl md:text-3xl lg:text-[36px] font-light tracking-normal text-gray-900">
             The Journey of a Thought
           </h2>
-          <p className="mx-auto max-w-3xl text-sm md:text-base text-white/60">
-            HEMAS treats every piece of data as a living thought, processing it through a multi-layered cognitive architecture. This is how a single query evolves from a spark of input to a synthesized insight.
+          <p className="mx-auto max-w-3xl text-sm md:text-base text-gray-600">
+            StateLayer treats every piece of data as a living thought, processing it through a multi-layered cognitive architecture. This is how a single query evolves from a spark of input to a synthesized insight.
           </p>
         </div>
 
